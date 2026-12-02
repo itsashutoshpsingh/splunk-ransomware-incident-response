@@ -1,0 +1,11 @@
+// Rule 4: mass file creation-time changes from a user-writable folder (T1070.006, T1486)
+// Not run against data. Defender for Endpoint does not record creation-time changes,
+// so this reads Sysmon EventID 2 collected into the Sentinel Event table.
+Event
+| where Source == "Microsoft-Windows-Sysmon" and EventID == 2
+| extend Image = extract(@"<Data Name=.Image.>([^<]*)<", 1, EventData),
+         TargetFilename = extract(@"<Data Name=.TargetFilename.>([^<]*)<", 1, EventData)
+| where Image matches regex @"(?i)\\(AppData|Temp|Downloads)\\"
+| summarize Events = count(), Files = dcount(TargetFilename), Images = make_set(Image, 5)
+    by Computer, bin(TimeGenerated, 5m)
+| where Events > 50

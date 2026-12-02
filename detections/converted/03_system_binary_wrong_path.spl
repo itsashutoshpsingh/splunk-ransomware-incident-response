@@ -1,0 +1,1 @@
+EventID=1 (Image IN ("*\\osk.exe", "*\\calc.exe", "*\\notepad.exe", "*\\cmd.exe", "*\\powershell.exe", "*\\svchost.exe", "*\\lsass.exe", "*\\rundll32.exe")) NOT (Image IN ("C:\\Windows\\System32\\*", "C:\\Windows\\SysWOW64\\*")) | table Computer,User,Image,CommandLine,ParentImage,Hashes

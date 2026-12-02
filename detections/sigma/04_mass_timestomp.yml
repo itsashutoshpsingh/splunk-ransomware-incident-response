@@ -1,0 +1,54 @@
+title: File Creation Time Changed by a Process in a User-Writable Folder
+id: 67113b2c-f670-4df7-bd76-5d78d41c8819
+name: user_folder_timestomp
+status: experimental
+description: |
+    Base rule for the correlation below: Sysmon EventID 2 (file creation time changed)
+    where the acting process lives in AppData, Temp or Downloads.
+references:
+    - https://attack.mitre.org/techniques/T1070/006/
+    - https://attack.mitre.org/techniques/T1486/
+author: Ashutosh Pal Singh
+date: 2026-12-01
+tags:
+    - attack.stealth
+    - attack.t1070.006
+logsource:
+    category: file_change
+    product: windows
+detection:
+    selection:
+        Image|contains:
+            - '\AppData\'
+            - '\Temp\'
+            - '\Downloads\'
+    condition: selection
+falsepositives:
+    - Installers and updaters that run from Temp
+level: low
+---
+title: Mass File Timestamp Modification - Ransomware Indicator
+id: 74df8760-c366-4606-83d3-17e039a85ef5
+status: experimental
+description: |
+    Translated from rule 4 of case 51489 ("count() by Computer > 50" in 5 minutes).
+    In the case data osk.exe changed the creation time of 410 .txt files on
+    we8105desk in 330 seconds.
+author: Ashutosh Pal Singh
+date: 2026-12-01
+tags:
+    - attack.impact
+    - attack.t1486
+correlation:
+    type: event_count
+    rules:
+        - user_folder_timestomp
+    group-by:
+        - Computer
+    timespan: 5m
+    condition:
+        gt: 50
+falsepositives:
+    - Backup restoration with original timestamps
+    - File synchronisation initial sync
+level: critical

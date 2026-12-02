@@ -1,0 +1,6 @@
+EventID=2 (Image IN ("*\\AppData\\*", "*\\Temp\\*", "*\\Downloads\\*"))
+
+| bin _time span=5m
+| stats count as event_count by _time Computer
+
+| search event_count > 50

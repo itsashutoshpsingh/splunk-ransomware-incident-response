@@ -1,0 +1,10 @@
+// Rule 3: Windows binary name running outside System32 / SysWOW64 (T1036.005)
+// Not run against data. Microsoft Defender for Endpoint table, available in Sentinel
+// through the Defender XDR connector.
+let names = dynamic(["osk.exe", "calc.exe", "notepad.exe", "cmd.exe", "powershell.exe",
+                     "svchost.exe", "lsass.exe", "rundll32.exe"]);
+DeviceProcessEvents
+| where FileName in~ (names)
+| where not(FolderPath startswith @"C:\Windows\System32\" or FolderPath startswith @"C:\Windows\SysWOW64\")
+| project TimeGenerated, DeviceName, AccountName, FolderPath, ProcessCommandLine,
+          InitiatingProcessFileName, SHA256

@@ -1,0 +1,164 @@
+{
+  "source": "Splunk BOTS v1 JSON export (CC0)",
+  "http": {
+    "finding1_uploads": [
+      {
+        "time_utc": "2016-08-10T21:52:47.035Z",
+        "src_ip": "40.80.148.42",
+        "part_filename": [
+          "3791.exe",
+          "agent.php"
+        ],
+        "uri_path": null,
+        "bytes_in": "77648",
+        "status": null
+      }
+    ],
+    "finding2_passwords_seen_more_than_once": {
+      "batman": 2
+    },
+    "finding2_batman_sources": [
+      "23.22.63.114",
+      "40.80.148.42"
+    ],
+    "finding3_total_passwd_posts": 413,
+    "finding3_unique_passwords": 412,
+    "finding3_source_ips": {
+      "40.80.148.42": 1,
+      "23.22.63.114": 412
+    },
+    "finding3_user_agents": {
+      "Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) like Gecko": 1,
+      "Python-urllib/2.7": 412
+    },
+    "finding3_first_utc": "2016-08-10T21:45:21.226Z",
+    "finding3_last_utc": "2016-08-10T21:48:05.858Z",
+    "added_scanner_events_by_src": {
+      "40.80.148.42": 15894
+    },
+    "added_scanner_first_utc": "2016-08-10T21:36:45.631Z",
+    "added_scanner_last_utc": "2016-08-10T22:22:27.612Z",
+    "added_webserver_image_fetches": [
+      {
+        "time_utc": "2016-08-10T22:13:46.915Z",
+        "site": "prankglassinebracket.jumpingcrab.com:1337",
+        "uri": "/poisonivy-is-coming-for-you-batman.jpeg",
+        "dest_ip": "23.22.63.114"
+      },
+      {
+        "time_utc": "2016-08-10T22:06:21.569Z",
+        "site": "prankglassinebracket.jumpingcrab.com:1337",
+        "uri": "/poisonivy-is-coming-for-you-batman.jpeg",
+        "dest_ip": "23.22.63.114"
+      }
+    ]
+  },
+  "sysmon": {
+    "finding4_smb_445_by_destination": [
+      {
+        "DestinationIp": "192.168.250.20",
+        "DestinationHostname": "we9041srv",
+        "connections": 25
+      },
+      {
+        "DestinationIp": "192.168.250.20",
+        "DestinationHostname": "WE9041SRV",
+        "connections": 5
+      }
+    ],
+    "finding6_unique_txt_files": 410,
+    "finding6_events": 410,
+    "finding6_images": [
+      "C:\\Users\\bob.smith.WAYNECORPINC\\AppData\\Roaming\\{35ACA89F-933F-6A5D-2776-A3589FB99832}\\osk.exe"
+    ],
+    "finding6_first_utc": "2016-08-24T17:04:31.000Z",
+    "finding6_last_utc": "2016-08-24T17:10:01.000Z",
+    "finding7_script_host_processes": [
+      {
+        "time_utc": "2016-08-10T21:54:29.000Z",
+        "ParentProcessId": "2044",
+        "ParentImage": "C:\\Program Files (x86)\\Common Files\\Acronis\\Infrastructure\\mms_mini.exe",
+        "Image": "C:\\Windows\\System32\\cscript.exe",
+        "CommandLine": "cscript.exe /nologo C:\\Windows\\TEMP\\D63D009F-2486-4872-8ED8-898159C8A33B.vbs",
+        "User": "NT AUTHORITY\\SYSTEM"
+      },
+      {
+        "time_utc": "2016-08-10T21:54:29.000Z",
+        "ParentProcessId": "2044",
+        "ParentImage": "C:\\Program Files (x86)\\Common Files\\Acronis\\Infrastructure\\mms_mini.exe",
+        "Image": "C:\\Windows\\System32\\cscript.exe",
+        "CommandLine": "cscript.exe /nologo C:\\Windows\\TEMP\\8258BF6F-9A60-4ACD-87CE-C5C347639FA6.vbs",
+        "User": "NT AUTHORITY\\SYSTEM"
+      },
+      {
+        "time_utc": "2016-08-10T21:54:29.000Z",
+        "ParentProcessId": "2044",
+        "ParentImage": "C:\\Program Files (x86)\\Common Files\\Acronis\\Infrastructure\\mms_mini.exe",
+        "Image": "C:\\Windows\\System32\\cscript.exe",
+        "CommandLine": "cscript.exe /nologo C:\\Windows\\TEMP\\AE501557-78F9-4459-8FCF-315C305567CC.vbs",
+        "User": "NT AUTHORITY\\SYSTEM"
+      },
+      {
+        "time_utc": "2016-08-24T16:06:03.000Z",
+        "ParentProcessId": "1692",
+        "ParentImage": "C:\\Program Files (x86)\\Common Files\\Acronis\\Infrastructure\\mms_mini.exe",
+        "Image": "C:\\Windows\\System32\\cscript.exe",
+        "CommandLine": "cscript.exe /nologo C:\\Windows\\TEMP\\E5548D7D-7D5D-4693-A892-94129A925C26.vbs",
+        "User": "NT AUTHORITY\\SYSTEM"
+      },
+      {
+        "time_utc": "2016-08-24T16:06:03.000Z",
+        "ParentProcessId": "1692",
+        "ParentImage": "C:\\Program Files (x86)\\Common Files\\Acronis\\Infrastructure\\mms_mini.exe",
+        "Image": "C:\\Windows\\System32\\cscript.exe",
+        "CommandLine": "cscript.exe /nologo C:\\Windows\\TEMP\\A1985133-B0BB-4771-9B34-54C1DC493370.vbs",
+        "User": "NT AUTHORITY\\SYSTEM"
+      },
+      {
+        "time_utc": "2016-08-24T16:06:03.000Z",
+        "ParentProcessId": "1692",
+        "ParentImage": "C:\\Program Files (x86)\\Common Files\\Acronis\\Infrastructure\\mms_mini.exe",
+        "Image": "C:\\Windows\\System32\\cscript.exe",
+        "CommandLine": "cscript.exe /nologo C:\\Windows\\TEMP\\5F336C48-BD3F-46AF-8FB1-E076BA7329CB.vbs",
+        "User": "NT AUTHORITY\\SYSTEM"
+      },
+      {
+        "time_utc": "2016-08-24T16:43:21.000Z",
+        "ParentProcessId": "3884",
+        "ParentImage": "C:\\Windows\\SysWOW64\\cmd.exe",
+        "Image": "C:\\Windows\\SysWOW64\\wscript.exe",
+        "CommandLine": "\"C:\\Windows\\System32\\WScript.exe\" \"C:\\Users\\bob.smith.WAYNECORPINC\\AppData\\Roaming\\20429.vbs\"",
+        "User": "WAYNECORPINC\\bob.smith"
+      },
+      {
+        "time_utc": "2016-08-24T17:15:12.000Z",
+        "ParentProcessId": "3588",
+        "ParentImage": "C:\\Users\\bob.smith.WAYNECORPINC\\AppData\\Roaming\\{35ACA89F-933F-6A5D-2776-A3589FB99832}\\osk.exe",
+        "Image": "C:\\Windows\\System32\\wscript.exe",
+        "CommandLine": "\"C:\\Windows\\System32\\WScript.exe\" \"C:\\Users\\bob.smith.WAYNECORPINC\\Desktop\\# DECRYPT MY FILES #.vbs\"",
+        "User": "WAYNECORPINC\\bob.smith"
+      }
+    ],
+    "added_process_hashes": {
+      "C:\\Users\\bob.smith.WAYNECORPINC\\AppData\\Roaming\\{35ACA89F-933F-6A5D-2776-A3589FB99832}\\osk.exe": {
+        "host": "we8105desk",
+        "Hashes": "SHA1=C8F3F0A33EFE38E9296EF79552C4CADF6CF0BDE6,MD5=EE0828A4E4C195D97313BFC7D4B531F1,SHA256=37397F8D8E4B3731749094D7B7CD2CF56CACB12DD69E0131F07DD78DFF6F262B,IMPHASH=E160EF8E55BB9D162DA4E266AFD9EEF3"
+      },
+      "C:\\inetpub\\wwwroot\\joomla\\3791.exe": {
+        "host": "we1149srv",
+        "Hashes": "SHA1=65DF73D77324D008C83C3E57B445DF0FD43A3A51,MD5=AAE3F5A29935E6ABCC2C2754D12A9AF0,SHA256=EC78C938D8453739CA2A370B9C275971EC46CAF6E479DE2B2D04E97CC47FA45D,IMPHASH=481F47BBB2C9C21E108D65F52B04C448"
+      }
+    }
+  },
+  "dns": {
+    "added_cerber_queries": 4,
+    "added_cerber_domains": [
+      "cerberhhyed5frqa.xmfir0.win"
+    ],
+    "added_cerber_query_sources": [
+      "192.168.250.100",
+      "192.168.250.20"
+    ],
+    "added_cerber_first_utc": "2016-08-24T17:15:12.668Z"
+  }
+}

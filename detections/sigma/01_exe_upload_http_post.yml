@@ -1,0 +1,44 @@
+title: Executable File Upload via HTTP POST
+id: 0706b874-283c-492b-ac60-5fbabe0f58e2
+status: experimental
+description: |
+    Executable or script file uploaded to a web server in a multipart HTTP POST.
+    Translated from rule 1 of case 51489, where 3791.exe was uploaded to the Joomla
+    server 192.168.250.70. Field names follow Splunk Stream (stream:http).
+references:
+    - https://attack.mitre.org/techniques/T1105/
+    - https://owasp.org/www-community/vulnerabilities/Unrestricted_File_Upload
+author: Ashutosh Pal Singh
+date: 2026-12-01
+tags:
+    - attack.command-and-control
+    - attack.t1105
+logsource:
+    category: webserver
+    product: splunk_stream
+detection:
+    selection_method:
+        http_method: 'POST'
+    selection_extensions:
+        part_filename|endswith:
+            - '.exe'
+            - '.dll'
+            - '.ps1'
+            - '.bat'
+            - '.vbs'
+            - '.js'
+            - '.hta'
+            - '.msi'
+            - '.scr'
+    condition: selection_method and selection_extensions
+fields:
+    - src_ip
+    - dest_ip
+    - part_filename
+    - uri_path
+    - status
+    - http_user_agent
+falsepositives:
+    - Legitimate software distribution platforms
+    - Authorised CI/CD deployment pipelines
+level: high

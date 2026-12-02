@@ -1,0 +1,93 @@
+{
+  "pysigma_validators_run": [
+    "all_of_them_condition",
+    "attacktag",
+    "cartag",
+    "control_character",
+    "custom_attributes",
+    "cvetag",
+    "dangling_condition",
+    "dangling_detection",
+    "detection_tag",
+    "double_wildcard",
+    "duplicate_filename",
+    "duplicate_name",
+    "duplicate_references",
+    "duplicate_tag",
+    "duplicate_title",
+    "escaped_wildcard",
+    "fieldname_logsource",
+    "filename_length",
+    "identifier_existence",
+    "identifier_uniqueness",
+    "invalid_modifier_combinations",
+    "namespace_tag",
+    "number_as_string",
+    "specific_instead_of_generic_logsource",
+    "stptag",
+    "tag_format",
+    "them_condition_with_single_detection",
+    "tlptag",
+    "tlpv1_tag",
+    "tlpv2_tag",
+    "wildcards_instead_of_modifiers"
+  ],
+  "validators_skipped": [
+    "d3_fendtag"
+  ],
+  "attack_data": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/enterprise-attack/enterprise-attack-20.1.json",
+  "rules": [
+    {
+      "file": "01_exe_upload_http_post.yml",
+      "parsed": true,
+      "documents": 1,
+      "issues": [],
+      "splunk": [
+        "http_method=\"POST\" (part_filename IN (\"*.exe\", \"*.dll\", \"*.ps1\", \"*.bat\", \"*.vbs\", \"*.js\", \"*.hta\", \"*.msi\", \"*.scr\")) | table src_ip,dest_ip,part_filename,uri_path,status,http_user_agent"
+      ],
+      "valid": true
+    },
+    {
+      "file": "02_web_bruteforce_unique_passwords.yml",
+      "parsed": true,
+      "documents": 2,
+      "issues": [],
+      "splunk": [
+        "http_method=\"POST\" (form_data IN (\"*passwd=*\", \"*password=*\", \"*pwd=*\"))\n\n| bin _time span=10m\n| stats dc(password) as value_count by _time src_ip\n\n| search value_count > 5"
+      ],
+      "valid": true
+    },
+    {
+      "file": "03_system_binary_wrong_path.yml",
+      "parsed": true,
+      "documents": 1,
+      "issues": [],
+      "splunk": [
+        "EventID=1 (Image IN (\"*\\\\osk.exe\", \"*\\\\calc.exe\", \"*\\\\notepad.exe\", \"*\\\\cmd.exe\", \"*\\\\powershell.exe\", \"*\\\\svchost.exe\", \"*\\\\lsass.exe\", \"*\\\\rundll32.exe\")) NOT (Image IN (\"C:\\\\Windows\\\\System32\\\\*\", \"C:\\\\Windows\\\\SysWOW64\\\\*\")) | table Computer,User,Image,CommandLine,ParentImage,Hashes"
+      ],
+      "valid": true
+    },
+    {
+      "file": "04_mass_timestomp.yml",
+      "parsed": true,
+      "documents": 2,
+      "issues": [],
+      "splunk": [
+        "EventID=2 (Image IN (\"*\\\\AppData\\\\*\", \"*\\\\Temp\\\\*\", \"*\\\\Downloads\\\\*\"))\n\n| bin _time span=5m\n| stats count as event_count by _time Computer\n\n| search event_count > 50"
+      ],
+      "valid": true
+    },
+    {
+      "file": "05_office_spawns_script_interpreter.yml",
+      "parsed": true,
+      "documents": 1,
+      "issues": [],
+      "splunk": [
+        "EventID=1 (ParentImage IN (\"*\\\\WINWORD.EXE\", \"*\\\\EXCEL.EXE\", \"*\\\\POWERPNT.EXE\", \"*\\\\OUTLOOK.EXE\")) (Image IN (\"*\\\\cmd.exe\", \"*\\\\powershell.exe\", \"*\\\\wscript.exe\", \"*\\\\cscript.exe\", \"*\\\\mshta.exe\")) | table Computer,User,ParentImage,Image,CommandLine,ParentCommandLine"
+      ],
+      "valid": true
+    }
+  ],
+  "files": 5,
+  "files_valid": 5
+}

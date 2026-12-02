@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+.pytest_cache/
+# BOTS v1 raw exports are large; hashes are in data/SHA256SUMS
+data/*.gz
+node_modules/

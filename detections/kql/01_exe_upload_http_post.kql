@@ -1,0 +1,10 @@
+// Rule 1: executable or script uploaded in an HTTP POST (T1105)
+// Not run against data. Standard web logs do not record multipart part filenames,
+// so this assumes a WAF, proxy or network sensor table that does. The table and
+// column names below are placeholders: map them to your own source.
+let exts = dynamic([".exe", ".dll", ".ps1", ".bat", ".vbs", ".js", ".hta", ".msi", ".scr"]);
+WebUploads_CL
+| where HttpMethod == "POST"
+| extend Ext = tolower(extract(@"(\.[A-Za-z0-9]+)$", 1, PartFilename))
+| where Ext in (exts)
+| project TimeGenerated, SrcIp, DstIp, UriPath, PartFilename, HttpStatus, UserAgent

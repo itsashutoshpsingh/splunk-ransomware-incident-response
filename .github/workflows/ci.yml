@@ -1,0 +1,30 @@
+name: ci
+on: [push, pull_request]
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt
+      # Parse, validate (ATT&CK 20.1 tags) and convert every Sigma rule; fails on any issue.
+      - run: python scripts/validate_sigma.py
+      # Site data must match what the committed sources produce.
+      - run: python scripts/build_site_data.py > /dev/null && git diff --exit-code docs/case.json results/summary.json
+      - run: python -m pytest -q tests
+
+  browser:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install -g playwright@1.63.0 http-server@14.1.1 && npx playwright install --with-deps chromium
+      - run: |
+          http-server docs -p 8099 -s &
+          sleep 2
+          NODE_PATH=$(npm root -g) node tests/browser/check.js http://127.0.0.1:8099/ /tmp

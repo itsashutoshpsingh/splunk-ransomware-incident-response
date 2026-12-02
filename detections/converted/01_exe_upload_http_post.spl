@@ -1,0 +1,1 @@
+http_method="POST" (part_filename IN ("*.exe", "*.dll", "*.ps1", "*.bat", "*.vbs", "*.js", "*.hta", "*.msi", "*.scr")) | table src_ip,dest_ip,part_filename,uri_path,status,http_user_agent

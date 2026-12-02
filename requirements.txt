@@ -1,0 +1,6 @@
+pysigma==2.2.0
+pysigma-backend-splunk==3.0.1
+pysigma-pipeline-sysmon==3.0.0
+sigma-cli==4.1.0
+pyyaml==6.0.4
+pytest==9.2.0

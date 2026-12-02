@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Splunk Incident Response: Web Compromise and Ransomware</title>
+<meta name="description" content="Interactive post-incident review of the Splunk BOTS v1 web server compromise and ransomware case: kill chain, SPL findings, ATT&amp;CK mapping, IOCs and Sigma/KQL detection translations.">
+<meta name="author" content="Ashutosh Pal Singh">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230F1B4D'/%3E%3Cpath d='M4 4v8M4 8h8M12 4v8' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/carlito-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="casebar">
+  <div class="casebar-inner">
+    <div class="case-id"><span class="tag">CASE 51489</span><strong>Wayne Enterprises · BOTS v1</strong></div>
+    <nav class="sections" aria-label="Sections">
+      <a href="#overview">Overview</a>
+      <a href="#killchain">Kill chain</a>
+      <a href="#findings">Findings</a>
+      <a href="#attack">ATT&amp;CK</a>
+      <a href="#iocs">IOCs</a>
+      <a href="#detections">Detections</a>
+      <a href="#response">Response</a>
+      <a href="#update">2026 update</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section id="overview" aria-labelledby="h-overview">
+    <div class="hero">
+      <div class="panel">
+        <p class="eyebrow">Post-incident review · Splunk BOTS v1</p>
+        <h1 id="h-overview">Web server compromise and ransomware at Wayne Enterprises</h1>
+        <p class="lede">An incident analysis of the public Boss of the SOC v1 dataset, rebuilt as a case console: follow the kill chain, open each SPL finding with its result, and see the report's detections translated into Sigma and Microsoft Sentinel KQL.</p>
+        <ul class="chips" id="meta-chips"></ul>
+      </div>
+      <div class="panel">
+        <p class="eyebrow">Case numbers</p>
+        <div class="kpis" id="kpis"></div>
+        <p class="note" id="date-note" style="margin-top:10px"></p>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="panel"><h2>For stakeholders</h2><ul id="sum-stake"></ul></div>
+      <div class="panel"><h2>For the SOC</h2><ul id="sum-soc"></ul></div>
+    </div>
+    <div class="grid-2" style="margin-top:16px">
+      <div class="panel">
+        <h2>Impacted assets and identities</h2>
+        <div class="table-wrap"><table><thead><tr><th scope="col">Type</th><th scope="col">Identifier</th><th scope="col">Role</th><th scope="col">Impact</th></tr></thead><tbody id="assets"></tbody></table></div>
+      </div>
+      <div class="panel">
+        <h2>Key findings</h2>
+        <ol id="key-findings"></ol>
+        <h3>Data sources used</h3>
+        <div class="table-wrap"><table><tbody id="sources"></tbody></table></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="killchain" aria-labelledby="h-kc">
+    <div class="section-head">
+      <h2 id="h-kc">Kill chain</h2>
+      <p>Two attacks, in time order. Select a stage to open its finding. Dashed stages are <span class="badge b-added">Added</span>: not in the report, taken from the public dataset.</p>
+    </div>
+    <ol class="spine" id="spine"></ol>
+  </section>
+
+  <section id="findings" aria-labelledby="h-f">
+    <div class="section-head">
+      <h2 id="h-f">Findings explorer</h2>
+      <p>Each finding as the report ran it: the SPL query, what each part does, the result values from the report's screenshots, the evidence, and review notes where the report's text and its own results disagree.</p>
+    </div>
+    <div class="explorer">
+      <div class="f-list" role="tablist" aria-label="Findings" id="f-list"></div>
+      <div class="panel" role="tabpanel" id="f-panel" tabindex="-1" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="attack" aria-labelledby="h-a">
+    <div class="section-head">
+      <h2 id="h-a">MITRE ATT&amp;CK mapping</h2>
+      <p id="attack-lede">Techniques listed in the report, placed under their tactic in the current ATT&amp;CK version. Blue edge: web server attack. Burgundy edge: ransomware.</p>
+    </div>
+    <div class="matrix" id="matrix"></div>
+    <div class="panel" style="margin-top:12px"><h3>Mapping notes</h3><ul id="attack-notes"></ul></div>
+  </section>
+
+  <section id="iocs" aria-labelledby="h-i">
+    <div class="section-head">
+      <h2 id="h-i">Indicators of compromise</h2>
+      <p>From the report, plus indicators <span class="badge b-added">Added</span> from the dataset (the report lists no hashes). Internal 192.168.x addresses are victim assets, listed for context.</p>
+    </div>
+    <div class="panel">
+      <div class="toolbar">
+        <label class="sr-only" for="ioc-q">Search indicators</label>
+        <input type="search" id="ioc-q" placeholder="Search value or context">
+        <label class="sr-only" for="ioc-type">Filter by type</label>
+        <select id="ioc-type"><option value="">All types</option></select>
+        <button type="button" class="switch" role="switch" aria-checked="false" id="defang"><span class="track" aria-hidden="true"></span>Defanged</button>
+        <button type="button" class="btn" id="ioc-copy-all">Copy shown</button>
+      </div>
+      <div class="table-wrap"><table><thead><tr><th scope="col">Type</th><th scope="col">Value</th><th scope="col">Context</th><th scope="col"><span class="sr-only">Copy</span></th></tr></thead><tbody id="ioc-body"></tbody></table></div>
+      <p class="note" id="ioc-count" aria-live="polite" style="margin:8px 0 0"></p>
+    </div>
+  </section>
+
+  <section id="detections" aria-labelledby="h-d">
+    <div class="section-head">
+      <h2 id="h-d">Detection translator</h2>
+      <p>The report's five rules: the original investigation SPL beside a Sigma rule, a Microsoft Sentinel KQL query and the SPL that pySigma's Splunk backend produces from the Sigma rule. KQL is written for Sentinel and has not been run against data.</p>
+    </div>
+    <div class="rule-tabs" role="tablist" aria-label="Detection rules" id="rule-tabs"></div>
+    <div class="panel" role="tabpanel" id="rule-panel" tabindex="-1"></div>
+    <div class="panel" style="margin-top:12px"><h3>What changed from the report's rules</h3><ul id="rule-changes"></ul></div>
+  </section>
+
+  <section id="response" aria-labelledby="h-r">
+    <div class="section-head"><h2 id="h-r">Recommendations</h2><p>As the report sets them out. The 2026 update below says which ones newer events strengthen or replace.</p></div>
+    <div class="grid-3" id="recs"></div>
+    <div class="grid-2" style="margin-top:16px">
+      <div class="panel"><h3>Security control gaps</h3><div class="table-wrap"><table><thead><tr><th scope="col">Missing control</th><th scope="col">Attack enabled</th><th scope="col">Remediation</th></tr></thead><tbody id="gaps"></tbody></table></div></div>
+      <div class="panel"><h3>D3FEND countermeasures</h3><div class="table-wrap"><table><thead><tr><th scope="col">ATT&amp;CK</th><th scope="col">D3FEND</th><th scope="col">Technique</th><th scope="col">Implementation</th></tr></thead><tbody id="d3fend"></tbody></table></div></div>
+    </div>
+  </section>
+
+  <section id="update" aria-labelledby="h-u">
+    <div class="section-head">
+      <h2 id="h-u">2026 update</h2>
+      <p>What has changed since this 2016 attack, each item with its source (accessed 1 December 2026) and the report recommendation it strengthens or replaces. <span class="badge b-ok">Data</span> means read from the machine-readable source; <span class="badge b-muted">Search</span> means taken from search summaries of the cited page.</p>
+    </div>
+    <div class="updates" id="updates"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="inner">
+    <p>Dataset: <a href="https://github.com/splunk/botsv1">Splunk Boss of the SOC v1</a> by Ryan Kovar, David Herrald and James Brodsky, dedicated to the public domain under CC0 1.0. Wayne Enterprises is the dataset's fictional organisation.</p>
+    <p>Analysis and site by Ashutosh Pal Singh. Code under the MIT licence. Carlito font under the SIL Open Font License (<a href="fonts/LICENSE-carlito.txt">licence</a>). Findings 1 to 4, 6 and 7 were re-checked against the public dataset; finding 5 was not; KQL has not been run.</p>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

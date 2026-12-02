@@ -1,0 +1,43 @@
+{
+  "project": "splunk-ransomware-incident-response",
+  "headline": "A brute force of 412 unique passwords opened the Joomla admin panel and ransomware later hit 410 text files on one workstation and 257 PDFs on the file server; five detections are translated to Sigma and KQL.",
+  "metrics": [
+    {
+      "label": "Unique passwords attempted",
+      "value": "412"
+    },
+    {
+      "label": "Files encrypted (410 local + 257 server)",
+      "value": "667"
+    },
+    {
+      "label": "Findings with SPL and results",
+      "value": "7"
+    },
+    {
+      "label": "ATT&CK techniques in the report",
+      "value": "9"
+    },
+    {
+      "label": "IOCs from the report",
+      "value": "20"
+    },
+    {
+      "label": "IOCs added from the dataset",
+      "value": "7"
+    },
+    {
+      "label": "Sigma rule files that validate",
+      "value": "5/5"
+    },
+    {
+      "label": "Findings re-checked against BOTS v1 that match",
+      "value": "6/6"
+    },
+    {
+      "label": "Sourced 2026 updates",
+      "value": "10"
+    }
+  ],
+  "charts": []
+}

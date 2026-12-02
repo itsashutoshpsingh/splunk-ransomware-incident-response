@@ -1,0 +1,118 @@
+{
+  "attack_version": "20.1",
+  "source": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/enterprise-attack/enterprise-attack-20.1.json",
+  "techniques": {
+    "T1021.002": {
+      "name": "SMB/Windows Admin Shares",
+      "tactics": [
+        {
+          "id": "TA0008",
+          "name": "Lateral Movement"
+        }
+      ]
+    },
+    "T1036": {
+      "name": "Masquerading",
+      "tactics": [
+        {
+          "id": "TA0005",
+          "name": "Stealth"
+        }
+      ]
+    },
+    "T1036.005": {
+      "name": "Match Legitimate Resource Name or Location",
+      "tactics": [
+        {
+          "id": "TA0005",
+          "name": "Stealth"
+        }
+      ]
+    },
+    "T1059.005": {
+      "name": "Visual Basic",
+      "tactics": [
+        {
+          "id": "TA0002",
+          "name": "Execution"
+        }
+      ]
+    },
+    "T1070.006": {
+      "name": "Timestomp",
+      "tactics": [
+        {
+          "id": "TA0005",
+          "name": "Stealth"
+        }
+      ]
+    },
+    "T1091": {
+      "name": "Replication Through Removable Media",
+      "tactics": [
+        {
+          "id": "TA0008",
+          "name": "Lateral Movement"
+        },
+        {
+          "id": "TA0001",
+          "name": "Initial Access"
+        }
+      ]
+    },
+    "T1105": {
+      "name": "Ingress Tool Transfer",
+      "tactics": [
+        {
+          "id": "TA0011",
+          "name": "Command and Control"
+        }
+      ]
+    },
+    "T1110.001": {
+      "name": "Password Guessing",
+      "tactics": [
+        {
+          "id": "TA0006",
+          "name": "Credential Access"
+        }
+      ]
+    },
+    "T1486": {
+      "name": "Data Encrypted for Impact",
+      "tactics": [
+        {
+          "id": "TA0040",
+          "name": "Impact"
+        }
+      ]
+    },
+    "T1491.002": {
+      "name": "External Defacement",
+      "tactics": [
+        {
+          "id": "TA0040",
+          "name": "Impact"
+        }
+      ]
+    },
+    "T1566.001": {
+      "name": "Spearphishing Attachment",
+      "tactics": [
+        {
+          "id": "TA0001",
+          "name": "Initial Access"
+        }
+      ]
+    },
+    "T1595.002": {
+      "name": "Vulnerability Scanning",
+      "tactics": [
+        {
+          "id": "TA0043",
+          "name": "Reconnaissance"
+        }
+      ]
+    }
+  }
+}
