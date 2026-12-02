@@ -4,7 +4,29 @@ An attacker guessed the Joomla admin password after 412 unique tries, uploaded `
 
 This is an interactive incident explorer and detection translation for my incident analysis of case 51489, built on Splunk's public Boss of the SOC v1 (BOTS v1) dataset. It turns the written report into a case console: the kill chain, each SPL finding with its result, the ATT&CK mapping, the IOCs, and the report's five detection rules rewritten as Sigma rules and Microsoft Sentinel KQL.
 
-**Live site:** https://itsashutoshpsingh.github.io/splunk-ransomware-incident-response/ (GitHub Pages from `docs/`)
+**Live page:** https://itsashutoshpsingh.github.io/portfolio/live/splunk-ransomware-incident-response/
+
+![Animated walkthrough of the live page](media/demo.webp)
+
+## How it works
+
+```mermaid
+flowchart TB
+  subgraph A["Attack 1: web server"]
+    A1["Vulnerability scan"] --> A2["Brute force<br/>412 unique passwords"] --> A3["Admin login"] --> A4["Upload 3791.exe"] --> A5["Defacement"]
+  end
+  subgraph B["Attack 2: ransomware"]
+    B1["USB macro document"] --> B2["cmd.exe, wscript 20429.vbs"] --> B3["osk.exe encrypts<br/>410 local files"] --> B4["SMB to file server<br/>257 PDFs encrypted"]
+  end
+  A5 --> I["Splunk SPL investigation<br/>7 findings"]
+  B4 --> I
+  I --> S["Sigma rules"] --> K["Sentinel KQL"]
+```
+
+## Screenshots
+
+<p><img src="media/desktop.png" alt="Desktop view" width="70%"> <img src="media/phone.png" alt="Phone view" width="24%"></p>
+
 
 ![Case overview at 1440 px](docs/img/site-1440.png)
 
