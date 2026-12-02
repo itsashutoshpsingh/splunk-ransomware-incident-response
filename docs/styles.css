@@ -2,18 +2,18 @@
 @font-face { font-family: "Carlito"; src: url("fonts/carlito-bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 
 :root {
-  --bg: #EEF2FB;
+  --bg: #FAF6EC;
   --surface: #FFFFFF;
-  --ink: #0F1B4D;
-  --ink-2: #2E3D70;
-  --ink-3: #4E5B86;
-  --line: #C3CDE6;
+  --ink: #10241F;
+  --ink-2: #2D4842;
+  --ink-3: #4C6660;
+  --line: #D9CFB8;
   --line-soft: #E1E7F5;
-  --accent: #1E56D6;
+  --accent: #1A6B43;
   --accent-soft: #E6EDFD;
-  --green: #0B7A4B;
+  --green: #1A6B43;
   --green-soft: #E3F3EB;
-  --burgundy: #8E2B57;
+  --burgundy: #8A2E4F;
   --burgundy-soft: #F6E7EE;
   --amber: #9A5B00;
   --amber-soft: #FBF0DF;
@@ -215,3 +215,7 @@ footer .inner { max-width: 1240px; margin: 0 auto; padding: 20px 24px 40px; }
 .spine li > div { min-width: 0; }
 .stage { overflow-wrap: anywhere; }
 .table-wrap, .panel { position: relative; }
+
+/* a soft vertical gradient behind everything */
+html { background: linear-gradient(180deg, #FAF6EC 0%, #EFE8D6 100%) fixed; }
+body { background: transparent; }
