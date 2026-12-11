@@ -100,23 +100,10 @@
     const findings = Object.fromEntries(c.findings.map((f) => [f.id, f]));
     const recheck = Object.fromEntries(c.recheck.map((r) => [r.finding, r]));
 
-    // Overview
+    // Background tables (in Details)
     const m = c.meta;
-    $("#meta-chips").append(
-      el("li", { class: "chip crit" }, `Severity: ${m.severity}`),
-      el("li", { class: "chip" }, m.report_type),
-      el("li", { class: "chip" }, `Incident date: ${m.incident_date_cover}`),
-      el("li", { class: "chip" }, m.incidents.join(" + ")),
-      el("li", { class: "chip" }, m.tooling));
-    const f3 = Object.fromEntries(findings.f3.results);
-    [["412", "unique passwords tried"], [f3.Attempts_Per_Second + "/s", "guessing speed"],
-     ["667", "files encrypted (410 + 257)"], ["0", "alerts raised during the attacks"]]
-      .forEach(([b, s]) => $("#kpis").append(el("div", { class: "kpi" }, el("b", {}, b), el("span", {}, s))));
     $("#date-note").textContent = m.date_note;
-    c.exec_summary.stakeholders.forEach((t) => $("#sum-stake").append(el("li", {}, t)));
-    c.exec_summary.soc.forEach((t) => $("#sum-soc").append(el("li", {}, t)));
     c.assets.forEach((a) => $("#assets").append(el("tr", {}, el("td", {}, a.type), el("td", { class: "mono" }, a.id), el("td", {}, a.role), el("td", {}, a.impact))));
-    c.key_findings.forEach((t) => $("#key-findings").append(el("li", {}, t)));
     c.data_sources.forEach(([s, v]) => $("#sources").append(el("tr", {}, el("td", { class: "mono" }, s), el("td", {}, v))));
 
     // Kill chain spine
@@ -126,14 +113,13 @@
       if (s.attack !== lane) {
         lane = s.attack;
         spine.append(el("li", { class: "lane-sep", "aria-hidden": "true", style: "display:block" },
-          lane === "A" ? "Attack A · web server, 10 August 2016" : "Attack B · ransomware, 24 August 2016"));
+          lane === "A" ? "Web server attack, 10 August 2016" : "Ransomware attack, 24 August 2016"));
       }
       const detail = s.added ? el("div", { class: "added-detail", hidden: true, id: `add-${s.id}` },
         "Not in the report. Source: ", el("span", { class: "mono" }, s.source)) : null;
       const btn = el("button", { type: "button", class: "stage", "aria-controls": s.finding ? "f-panel" : `add-${s.id}`,
         "aria-expanded": s.finding ? null : "false" },
-        el("div", { class: "row" }, attackBadge(s.attack), el("span", { class: "s-name" }, s.stage),
-          el("span", { class: "badge b-muted mono" }, s.technique), s.added ? badge("b-added", "Added") : null),
+        s.added ? el("div", { class: "row" }, badge("b-added", "Added")) : null,
         el("h3", {}, s.title), el("p", {}, s.summary),
         el("span", { class: "go" }, s.finding ? `Open finding ${findings[s.finding].n} →` : "Show source"));
       btn.addEventListener("click", () => {
@@ -167,7 +153,7 @@
         el("h3", { style: "margin-top:8px;font-size:1.35rem" }, `Finding ${f.n}: ${f.title}`),
         el("p", { class: "answer" }, el("b", {}, "Answer: "), f.answer),
         el("div", { class: "block" }, el("h4", {}, "Investigation query"), codeBlock(`SPL, finding ${f.n}`, f.spl, "spl")),
-        el("div", { class: "block" }, el("h4", {}, "Query components"),
+        el("details", { class: "block sub" }, el("summary", {}, "What each part of the query does"),
           el("div", { class: "table-wrap" }, el("table", {}, el("thead", {}, el("tr", {}, el("th", { scope: "col" }, "Component"), el("th", { scope: "col" }, "Purpose"))),
             el("tbody", {}, f.components.map(([k, v]) => el("tr", {}, el("td", { class: "mono" }, k), el("td", {}, v))))))),
         el("div", { class: "block" }, el("h4", {}, "Result values (from the report's screenshot)"),
@@ -185,7 +171,7 @@
     }
 
     // ATT&CK matrix
-    $("#attack-lede").textContent = `Techniques listed in the report, placed under their tactic in Enterprise ATT&CK ${c.attack_version}. Blue edge: web server attack. Burgundy edge: ransomware. Every ID and name was checked against the ATT&CK ${c.attack_version} STIX data.`;
+    $("#attack-lede").textContent = `ATT&CK is a public catalogue of attacker techniques. These are the techniques listed in the report, placed under their tactic in Enterprise ATT&CK ${c.attack_version}; every ID and name was checked against its STIX data.`;
     const order = ["TA0001", "TA0002", "TA0005", "TA0006", "TA0008", "TA0011", "TA0040"];
     const cols = {};
     c.attack.forEach((t) => t.current_tactics.forEach((tac) => (cols[tac.id] ||= { name: tac.name, items: [] }).items.push(t)));
@@ -253,7 +239,7 @@
           el("span", {}, "ATT&CK ", el("a", { class: "mono", href: techUrl(r.technique), target: "_blank", rel: "noopener" }, r.technique)),
           el("span", {}, `Level: ${r.level}`), el("span", {}, `Trigger: ${r.trigger}`),
           r.sigma_valid ? badge("b-ok", "Sigma validates with pySigma") : badge("b-added", "Sigma not validated")),
-        el("p", {}, el("b", {}, "Against case 51489: "), r.case_value, " ",
+        el("p", {}, el("b", {}, "Against the dataset: "), r.case_value, " ",
           el("a", { href: `#finding-${f.id}`, onclick: (e) => { e.preventDefault(); selectFinding(f.id, true); } }, `Finding ${f.n} →`)),
         el("div", { class: "translate" },
           codeBlock(`Original investigation SPL (finding ${f.n})`, f.spl, "spl"),
@@ -268,23 +254,6 @@
     Object.entries(c.recommendations).forEach(([h, items]) => $("#recs").append(el("div", { class: "panel" }, el("h3", {}, h), el("ul", {}, items.map((t) => el("li", {}, t))))));
     c.gaps.forEach((row) => $("#gaps").append(el("tr", {}, row.map((v) => el("td", {}, v)))));
     c.d3fend.forEach((row) => $("#d3fend").append(el("tr", {}, row.map((v, i) => el("td", { class: i < 2 ? "mono" : null }, v)))));
-
-    // 2026 update
-    c.updates.forEach((u) => $("#updates").append(el("article", { class: "panel update", id: `u-${u.id}` },
-      el("div", { class: "meta" },
-        badge(u.effect.startsWith("replaces") ? "b-b" : "b-a", u.effect),
-        badge(u.checked.startsWith("data") ? "b-ok" : "b-muted",
-          u.checked.startsWith("data") ? (u.checked.includes("search") ? "Data + search" : "Data") : "Search")),
-      el("h3", {}, u.topic), el("p", {}, u.what),
-      el("p", { class: "link" }, el("b", {}, "Report link: "), u.report_link),
-      el("ol", {}, u.sources.map((s) => el("li", {}, el("a", { href: s.url, target: "_blank", rel: "noopener" }, s.label)))))));
-
-    // Section highlight in the nav
-    const navLinks = [...document.querySelectorAll("nav.sections a")];
-    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
-      if (e.isIntersecting) navLinks.forEach((a) => a.setAttribute("aria-current", String(a.hash === `#${e.target.id}`)));
-    }), { rootMargin: "-40% 0px -55% 0px" });
-    document.querySelectorAll("main > section").forEach((s) => io.observe(s));
 
     const fromHash = () => { const mm = location.hash.match(/^#finding-(f\d)$/); if (mm) selectFinding(mm[1], true); };
     window.addEventListener("hashchange", fromHash);

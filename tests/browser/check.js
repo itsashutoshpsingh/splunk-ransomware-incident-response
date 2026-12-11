@@ -17,6 +17,8 @@ const shots = process.argv[3] || "docs/img";
     page.on("pageerror", (e) => errors.push(String(e)));
     await page.goto(base, { waitUntil: "networkidle" });
     await page.waitForSelector("#f-panel h3");
+    // Reference material sits in closed <details> blocks; open them for the checks below.
+    await page.evaluate(() => document.querySelectorAll("details").forEach((d) => (d.open = true)));
     const fail = (msg) => failures.push(`${w}px: ${msg}`);
 
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
